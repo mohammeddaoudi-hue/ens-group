@@ -1354,3 +1354,12 @@ html:has(.hero){background:#141719}
 .vak-case .werkstappen p{margin-top:.3rem;line-height:1.5}
 @media(max-width:760px){.vak-case .werkstappen{order:2}.werkstappen li{padding:17px 18px;gap:15px}}
 .vak-faq>div>details:last-child{border-bottom:0}
+
+/* ENS in de titel, met de letters uit het logo */
+.ens-logo{position:relative;display:inline-block;white-space:nowrap;letter-spacing:0}
+.ens-logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ens-logo svg{display:inline-block;width:auto;height:.7267em;aspect-ratio:864.5/283.5;vertical-align:-.0083em;overflow:visible}
+.ens-logo{margin-left:.03em}
+@media(max-width:359px){.hero:not(.lp-hero) .hero-copy h1{font-size:12.1vw}}
+/* iPhone: de foto loopt door achter de zwevende balk van Safari, de knoppen blijven op hun plaats */
+@supports(-webkit-touch-callout:none){@media(max-width:760px){.hero .hero-inside{min-height:calc(100lvh + 80px);padding-bottom:calc(120px + 100lvh - 100svh)}}}
