@@ -88,63 +88,62 @@ one('.wizard-head',form).append(backTop);
 
 const choiceIcon=(()=>{
   const path=d=>'<path d="'+d+'"/>';
-  const gold=d=>'<path fill="#ffce00" d="'+d+'"/>';
-  const sheet=(height=17)=>path('M3 9 16 3l13 6-13 6Z')+gold('M3 9v'+(height-9)+'l13 6 13-6V9l-13 6Z')+path('M16 15v'+(height-9));
-  const calendar=mark=>path('M4 10v16q0 2 2 2h20q2 0 2-2V10')+gold('M4 12V8q0-2 2-2h20q2 0 2 2v4Z')+path('M10 3v5m12-5v5'+mark);
-  const windowFrame=(x,w)=>path('M'+x+' 6h'+w+'v20H'+x+'Z')+gold('M'+x+' 6h'+w+'v6H'+x+'Z');
-  const gable=gold('M2 14 16 3l14 11-2.7 3L16 8 4.7 17Z')+path('M6 17v11h20V17');
-  const flat=path('M5 11v16h22V11M10 27V16h12v11')+gold('M3 6h26v5H3z');
-  const skylight=path('M9 4h20l-6 24H3Z')+gold('M12 8h12l-4 16H8Z')+path('m13 16 4-3');
-  const timer=gold('M16 4a12 12 0 1 1-12 12h12Z')+path('M16 4A12 12 0 0 0 4 16m12-7v7l5 3');
-  const more=path('M5 24 3 29l8-3h10a9 9 0 0 0 9-9v-3a9 9 0 0 0-9-9H11a9 9 0 0 0-9 9v3a9 9 0 0 0 3 7Z')+gold('M15 20h2v1h-2Z')+path('M12 13a4 3.6 0 1 1 6 3l-2 1');
-  const drop=gold('M16 3C13 8 6 15 6 19a10 10 0 0 0 20 0c0-5-7-12-10-16Z')+path('M10 19q0 4 4 5');
-  const bolt=gold('M18 2 5 18h10l-2 12 14-18H17Z');
+  const sheet=(height=17)=>path('M3 9 16 3l13 6-13 6Z')+path('M3 9v'+(height-9)+'l13 6 13-6V9')+path('M16 15v'+(height-9));
+  const calendar=mark=>path('M4 9q0-3 3-3h18q3 0 3 3v16q0 3-3 3H7q-3 0-3-3ZM4 12h24M10 3v5m12-5v5'+mark);
+  const windowFrame=(x,w)=>path('M'+x+' 6h'+w+'v20H'+x+'Z')+path('M'+x+' 6h'+w+'v6H'+x+'Z');
+  const gable=path('M3 15 16 4l13 11M6 13v15h20V13');
+  const flat=path('M5 11v16h22V11M10 27V16h12v11')+path('M3 6h26v5H3z');
+  const skylight=path('M9.5 4H29l-6 24H3ZM7 13h19m-14 8 5-4');
+  const timer='#klok';
+  const more=path('M29 16a13 13 0 1 1-26 0 13 13 0 1 1 26 0ZM12 12a4 3.6 0 1 1 6 3l-2 1.5V18m0 4v.3');
+  const drop=path('M16 3C13 8 6 15 6 19a10 10 0 0 0 20 0c0-5-7-12-10-16Z')+path('M10 19q0 4 4 5');
+  const bolt=path('M18 2 5 18h10l-2 12 14-18H17Z');
   const room=path('M4 8 16 3l12 5v16l-12 5-12-5Z');
   const panes=windowFrame(4,12)+windowFrame(16,12);
   const icon={
     'Zo snel mogelijk':bolt,
-    'Binnen 3 maanden':calendar('M13 16h6l-4 4h1q4 0 3 3-1 2-6 1'),
+    'Binnen 3 maanden':calendar('M13 16h6l-3.5 3.5h1.2c4 0 3.6 6.3-3.3 4.3'),
     'Binnen 6 maanden':calendar('M19 16q-6-2-6 5a3.1 3.1 0 1 0 3-2.5q-2 0-3 2'),
     'Ik weet het nog niet':more,'Ik twijfel nog':more,'Ik weet het niet':more,
     'Een nieuwe woning':gable+path('M13 28v-8h6v8'),
-    'Een aanbouw':path('M2 12 11 4l9 8M5 10v17h14V11M9 27v-8h5v8')+gold('M19 16h10v11H19Z'),
-    'Een extra verdieping':path('M5 27V9h22v18ZM5 18h22m-17 5h3m6 0h3')+gold('M5 9h22v9H5Z')+path('M12 3h8m-9 10h10'),
-    'Een muur of opening':path('M3 27V6h26v21H3ZM11 27V16h10v11M3 20h8m10 0h8M3 13h26')+gold('M9 6h14v7H9Z'),
+    'Een aanbouw':path('M2 12 11 4l9 8M5 10v17h14V11M9 27v-8h5v8')+path('M19 16h10v11H19Z'),
+    'Een extra verdieping':path('M5 27V9h22v18ZM5 18h22m-17 5h3m6 0h3')+path('M5 9h22v9H5Z')+path('M12 3h8m-9 10h10'),
+    'Een muur of opening':path('M3 27V6h26v21H3ZM11 27V16h10v11M3 20h8m10 0h8M3 13h26')+path('M9 6h14v7H9Z'),
     'Een nieuw dak':'#roof',
-    'Een herstelling':gold('M17 7a8 8 0 0 0-1 8L4 25a2.6 2.6 0 0 0 4 4l11-12a8 8 0 0 0 10-10l-5 5-5-5 5-4q-4-1-7 4Z'),
+    'Een herstelling':path('M17 7a8 8 0 0 0-1 8L4 25a2.6 2.6 0 0 0 4 4l11-12a8 8 0 0 0 10-10l-5 5-5-5 5-4q-4-1-7 4Z'),
     'Isolatie':sheet(16)+path('M3 20l13 6 13-6'),
     'Een dakraam of dakkapel':skylight,
     'Crepi':'#finish',
     'Gevelbekleding':'#clad',
     'Isolatie en een nieuwe afwerking':sheet(15)+path('M3 19l13 6 13-6M3 23l13 6 13-6'),
     'Nieuwe ramen':panes+path('m8 20 4-4m8 4 4-4M2 26h28'),
-    'Een voordeur':path('M6 28V4h20v24M3 28h26')+gold('M10 28V8h12v20Z')+path('M18 18h1'),
+    'Een voordeur':path('M6 28V4h20v24M3 28h26')+path('M10 28V8h12v20Z')+path('M18 18h1'),
     'Een schuifraam':panes+path('M2 28h28M8 19h15m-4-4 4 4-4 4'),
     'Ramen en deuren':'#frame',
-    'Muren':room+gold('M4 8v16l12 5V13Z')+path('m16 13 12-5'),
-    'Plafonds':room+gold('M4 8 16 3l12 5-12 5Z')+path('M16 13v16'),
-    'Muren en plafonds':room+gold('m4 8 12-5 12 5-12 5v16L4 24Z')+path('m4 8 12 5'),
+    'Muren':room+path('M4 8 16 13v16M8 14l4 2m-4 3 4 2')+path('m16 13 12-5'),
+    'Plafonds':room+path('M4 8l12 5 12-5m-16 0 4-1.7L20 8')+path('M16 13v16'),
+    'Muren en plafonds':room+path('m4 8 12 5 12-5M8 15l4 2m0-9 4-1.7L20 8M16 13v16'),
     'De hele woning':gable+path('M6 20h20m-10 0v8'),
-    'Ik woon er al':gable+gold('M16 26c-2-2-7-5-5-8q2-3 5 0 3-3 5 0c2 3-3 6-5 8Z'),
-    'Ik heb ze pas gekocht':gold('M16 15a7.5 7.5 0 1 0-2-4L3 22v6h6v-4h4v-4l4-4Z')+path('M22 9h1'),
-    'Ik wil ze nog kopen':path('M5 23V5h20v9M4 5h24M9 5v6m12-6v6')+gold('M9 11h12v12H9Z')+path('M4 28h7m2-11h4'),
+    'Ik woon er al':gable+path('M16 26c-2-2-7-5-5-8q2-3 5 0 3-3 5 0c2 3-3 6-5 8Z'),
+    'Ik heb ze pas gekocht':path('M16 15a7.5 7.5 0 1 0-2-4L3 22v6h6v-4h4v-4l4-4Z')+path('M22 9h1'),
+    'Ik wil ze nog kopen':path('M5 23V5h20v9M4 5h24M9 5v6m12-6v6')+path('M9 11h12v12H9Z')+path('M4 28h7m2-11h4'),
     'Ik ga nieuw bouwen':'#brick',
     'Het lekt':drop,'Het regent nu binnen':drop,
-    'Losse of kapotte pannen':gold('M8 4h18l-3 11-4 2-5-5-4 4-5-2ZM5 18l5 2 4-4 5 5 4-2-2 9H3Z'),
-    'Schade na een storm':path('M8 20a6 6 0 0 1 0-12 8 8 0 0 1 15 2 5 5 0 1 1 1 10')+gold('M17 13 10 22h6l-1 8 8-11h-7Z'),
+    'Losse of kapotte pannen':path('M8 4h18l-3 11-4 2-5-5-4 4-5-2ZM5 18l5 2 4-4 5 5 4-2-2 9H3Z'),
+    'Schade na een storm':path('M8 20a6 6 0 0 1 0-12 8 8 0 0 1 15 2 5 5 0 1 1 1 10')+path('M17 13 10 22h6l-1 8 8-11h-7Z'),
     'Goot, schouw of dakraam':skylight,'Deze week nog':calendar('M12 16h8l-5 8'),
     'Binnen een maand':calendar('M14 18l3-2v8m-3 0h6'),'Het is niet dringend':timer,
     'Onder een hellend dak':gable+path('M9 22h14'),
-    'Op een plat dak':flat,'Op de zoldervloer':gable+gold('M6 17h20v4H6Z'),
+    'Op een plat dak':flat,'Op de zoldervloer':gable+path('M6 17h20v4H6Z'),
     'Nog geen isolatie':path('M3 12 16 6l13 6-13 6ZM3 20l13 6 13-6M11 3l10 26'),
     'Een dunne laag':sheet(13),'Oude isolatie':sheet(16)+path('M4 20l8 3 4-1 4 4 8-4'),
     'Een dakraam plaatsen':skylight,'Een oud dakraam vervangen':skylight+path('M22 28h8m-3-3 3 3-3 3'),
-    'Een dakkapel':gable+gold('M10 16h12v12H10Z')+path('M16 16v12'),
+    'Een dakkapel':gable+path('M10 16h12v12H10Z')+path('M16 16v12'),
     'Eén':windowFrame(9,14),'Twee':panes,'Drie of meer':windowFrame(2.5,9)+windowFrame(11.5,9)+windowFrame(20.5,9),
-    'Een hellend dak':'#roof','Een plat dak':flat,'Allebei':path('M2 16 11 6l9 10M5 14v13h22V16H17v11')+gold('M17 13h12v4H17Z'),
-    'Pannen':gold('M7 5h22l-5 22H2Z')+path('M5 16h21M14 5l-2 11M22 5l-2 11m-4 0-2 11'),
-    'Leien':gold('M7 5h22l-5 22H2Z')+path('M5 16h21M18 5l-2 11m-6 0-2 11m14-11-2 11'),
-    'Golfplaten':gold('M7 6q3-4 6 0t6 0 6 0 5 0l-5 20q-3 4-6 0t-6 0-6 0-5 0Z')+path('M13 6 8 26M19 6l-5 20M25 6l-5 20'),
+    'Een hellend dak':'#roof','Een plat dak':flat,'Allebei':path('M2 16 11 6l9 10M5 14v13h22V16H17v11')+path('M17 13h12v4H17Z'),
+    'Pannen':path('M7 5h22l-5 22H2Z')+path('M5 16h21M14 5l-2 11M22 5l-2 11m-4 0-2 11'),
+    'Leien':path('M7 5h22l-5 22H2Z')+path('M5 16h21M18 5l-2 11m-6 0-2 11m14-11-2 11'),
+    'Golfplaten':path('M7 6q3-4 6 0t6 0 6 0 5 0l-5 20q-3 4-6 0t-6 0-6 0-5 0Z')+path('M13 6 8 26M19 6l-5 20M25 6l-5 20'),
     'Iets anders':path('M3 16a13 13 0 1 0 26 0 13 13 0 1 0-26 0M9 16h.5m6.3 0h.5m6.3 0h.5'),
     'Ja, ook isoleren':sheet(14)+path('M12 26h8m-4-4v8'),
     'Het is al geïsoleerd':sheet(14)+path('m11 25 4 4 7-7'),
@@ -165,7 +164,7 @@ const choiceIcon=(()=>{
     const shape=icon[button.textContent.trim().replace(/\s+/g,' ')];
     if(!shape)return;
     const shared=shape.startsWith('#');
-    button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="icon" viewBox="0 0 '+(shared?'40 40':'32 32')+'">'+
+    button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="icon" viewBox="0 0 '+(shared?'24 24':'32 32')+'">'+
       (shared?'<use href="'+shape+'"/>':shape)+'</svg>');
   };
 })();

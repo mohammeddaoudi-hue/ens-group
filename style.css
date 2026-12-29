@@ -1306,14 +1306,13 @@ html:has(.hero){background:#141719}
 
 
 /* Diensten en de keuzes in het offerteformulier */
-.service-image .icon{width:32px;height:32px;--vak-basis:var(--ink)}
-.service-card:is(:hover,.featured) .service-image .icon{--vak-accent:white;--vak-basis:var(--yellow)}
-#services-menu a .icon:first-child:not(:last-child){width:24px;height:24px}
-#aanvraag .job-choice [data-job] .icon{width:42px;height:42px}
+.service-image .icon{width:28px;height:28px}
+#services-menu a .icon:first-child:not(:last-child){width:22px;height:22px}
+#aanvraag .job-choice [data-job] .icon{width:36px;height:36px}
 #aanvraag .job-choice [data-job] span{hyphens:manual}
 #aanvraag .job-choice.kort{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(235px,44%)),1fr))}
 #aanvraag .job-choice.kort button{justify-content:flex-start;gap:12px;padding:12px 14px;overflow-wrap:anywhere;line-height:1.28;font-size:1rem}
-#aanvraag .job-choice.kort button .icon{width:32px;height:32px;stroke-width:1.95}
+#aanvraag .job-choice.kort button .icon{width:28px;height:28px;stroke-width:2}
 #aanvraag .job-choice.kort button:after{width:18px;height:22px;margin-left:auto;background-color:transparent;background-size:17px}
 #aanvraag .job-choice.kort button:is(:hover,:focus-visible,[aria-pressed=true]):after{background-color:transparent}
 #aanvraag .job-choice button[aria-pressed=true]{border-color:#d6ad00;box-shadow:inset 0 0 0 1px #d6ad00}
@@ -1326,8 +1325,8 @@ html:has(.hero){background:#141719}
 @media(max-width:579px){
   #aanvraag .job-choice.kort{grid-template-columns:100%}
   #aanvraag .job-choice.kort button{padding:10px 12px;gap:12px}
-  #aanvraag .job-choice.kort button .icon{width:29px;height:29px}
-  #aanvraag .job-choice [data-job] .icon{width:38px;height:38px}
+  #aanvraag .job-choice.kort button .icon{width:26px;height:26px}
+  #aanvraag .job-choice [data-job] .icon{width:34px;height:34px}
   #aanvraag .wizard-head .back-top{font-size:.875rem;gap:5px;padding:0 9px}
 }
 @media(max-width:370px){
