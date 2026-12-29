@@ -43,7 +43,7 @@ function dragRail(box,release){
 }
 const rail=one('.service-rail'),cards=all('.service-card'),dots=all('.dots button');
 
-let active=2;
+let active=matchMedia("(max-width:700px)").matches?0:1;
 const center=i=>cards[i].offsetLeft+(cards[i].offsetWidth-rail.clientWidth)/2;
 function updateService(){
   

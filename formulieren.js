@@ -158,6 +158,8 @@ const choiceIcon=(()=>{
     'Op een appartementsgebouw':'#clad',
     'De laag is versleten':sheet(14)+path('M3 21l8 4 4-3 3 5 11-6'),
     'Een volledig nieuw dak':flat,'Een nieuwe laag':sheet(14)+path('M3 21l13 6 13-6'),'Een lek herstellen':drop,
+    'Enkele kamers verbouwen':path('M4 5h24v22H4ZM4 16h9m6 0h9M17 5v6m0 9v7'),'Metselwerk of beton':'#brick',
+    'Afbraakwerken':path('M3 15h26l-3 12H6Z')+path('m8 15 3-7 5 3 4-6 4 10'),
     'Anders / combinatie':path('M4 4h10v10H4ZM18 4h10v10H18ZM4 18h10v10H4ZM23 18v10m-5-5h10'),
     'Later dan 6 maanden':calendar('M10 20h12m-4-4 4 4-4 4'),
     'De hele woning renoveren':gable+path('M6 20h20m-10 0v8'),
@@ -179,6 +181,7 @@ const choiceIcon=(()=>{
 })();
 all('.job-choice.kort button',form).forEach(choiceIcon);
 const questions={
+  'Algemene bouwwerken':['Wat wilt u laten doen?',['De hele woning renoveren','Enkele kamers verbouwen','Een muur uitbreken','Metselwerk of beton','Afbraakwerken','Anders / combinatie'],'Bijvoorbeeld een open keuken in een rijwoning'],
   'Ruwbouw':['Wat wilt u laten bouwen?',['Een nieuwe woning','Een aanbouw','Een extra verdieping','Een muur uitbreken','Anders / combinatie'],'Bijvoorbeeld een aanbouw van 30 m² aan de keuken'],
   'Dakwerken':['Wat is er nodig aan uw dak?',['Een nieuw dak','Een herstelling','Isolatie','Een dakraam of dakkapel','Anders / combinatie'],'Bijvoorbeeld nieuwe pannen op een rijwoning'],
   'Gevelwerken':['Wat wilt u aan uw gevel laten doen?',['Crepi','Gevelbekleding','Isolatie en een nieuwe afwerking','Een herstelling','Anders / combinatie','Ik twijfel nog'],'Bijvoorbeeld witte crepi op de voorgevel'],
@@ -219,7 +222,7 @@ function analyse(){
 }
 one('#wijzig').onclick=()=>step(0);
 backTop.onclick=prevStep.onclick=()=>step(Math.max(0,stage-1));
-const jobs={"ruwbouw":"Ruwbouw","dakwerken":"Dakwerken","gevelwerken":"Gevelwerken","ramen-en-deuren":"Ramen en deuren","bezettingswerken":"Bezettingswerken","meerdere":"Anders / combinatie"};
+const jobs={"algemene-bouwwerken":"Algemene bouwwerken","ruwbouw":"Ruwbouw","dakwerken":"Dakwerken","gevelwerken":"Gevelwerken","ramen-en-deuren":"Ramen en deuren","bezettingswerken":"Bezettingswerken","meerdere":"Anders / combinatie"};
 
 const id=new URLSearchParams(location.search).get('dienst');
 const region=location.hash.match(/^#postcode-(\d{4})$/);
