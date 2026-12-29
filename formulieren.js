@@ -61,13 +61,15 @@ function step(n,focus=true){
   steps.forEach((s,i)=>{s.hidden=i!==n;s.disabled=i!==n});
   backTop.hidden=prevStep.hidden=!n;
   one('#counter').textContent='Stap '+(n+1)+' van '+steps.length;
-  one('#wizard-kind').textContent=(kind==='Offerte'?'Gratis offerte':'Gratis bezoek')+(n&&job&&innerWidth>579?' voor '+job.toLowerCase():'');
+  one('#wizard-kind').textContent=(kind==='Offerte'?'Gratis offerte':'Gratis bezoek')+(n&&job&&!job.startsWith('Anders')&&innerWidth>579?' voor '+job.toLowerCase():'');
   all('.wizard-bar i').forEach((el,i)=>el.classList.toggle('filled',i<=n));
   if(n===1)askDetail();
   if(n===3){
     postalStep();
-    one('.summary').textContent=[job,eerste,detail,start].filter(x=>x&&!x.startsWith('Ik weet')).join(' · ');
-    one('[name=bericht]',form).placeholder=questions[job][2];
+    one('.summary').textContent=[job,eerste,detail,start].filter((x,i)=>x&&!x.startsWith('Ik weet')&&(i||!x.startsWith('Anders'))).join(' · ');
+    const bericht=one('[name=bericht]',form),anders=/anders/i.test([job,eerste,detail].join(' '));
+    bericht.placeholder=anders?'Vertel kort wat u wilt laten doen':questions[job][2];
+    if(anders)bericht.closest('details').open=true;
     one('[type=submit]',form).textContent='Gratis voorstel aanvragen';
   }
   if(focus){
@@ -108,7 +110,7 @@ const choiceIcon=(()=>{
     'Een nieuwe woning':gable+path('M13 28v-8h6v8'),
     'Een aanbouw':path('M2 12 11 4l9 8M5 10v17h14V11M9 27v-8h5v8')+path('M19 16h10v11H19Z'),
     'Een extra verdieping':path('M5 27V9h22v18ZM5 18h22m-17 5h3m6 0h3')+path('M5 9h22v9H5Z')+path('M12 3h8m-9 10h10'),
-    'Een muur of opening':path('M3 27V6h26v21H3ZM11 27V16h10v11M3 20h8m10 0h8M3 13h26')+path('M9 6h14v7H9Z'),
+    'Een muur uitbreken':path('M3 27V6h26v21H3ZM11 27V16h10v11M3 20h8m10 0h8M3 13h26')+path('M9 6h14v7H9Z'),
     'Een nieuw dak':'#roof',
     'Een herstelling':path('M17 7a8 8 0 0 0-1 8L4 25a2.6 2.6 0 0 0 4 4l11-12a8 8 0 0 0 10-10l-5 5-5-5 5-4q-4-1-7 4Z'),
     'Isolatie':sheet(16)+path('M3 20l13 6 13-6'),
@@ -155,11 +157,18 @@ const choiceIcon=(()=>{
     'Op een garage':flat+path('M11 20h10m-10 4h10'),
     'Op een appartementsgebouw':'#clad',
     'De laag is versleten':sheet(14)+path('M3 21l8 4 4-3 3 5 11-6'),
-    'Een nieuw plat dak':flat
+    'Een volledig nieuw dak':flat,'Een nieuwe laag':sheet(14)+path('M3 21l13 6 13-6'),'Een lek herstellen':drop,
+    'Anders / combinatie':path('M4 4h10v10H4ZM18 4h10v10H18ZM4 18h10v10H4ZM23 18v10m-5-5h10'),
+    'Later dan 6 maanden':calendar('M10 20h12m-4-4 4 4-4 4'),
+    'De hele woning renoveren':gable+path('M6 20h20m-10 0v8'),
+    'Dak en gevel':'#roof','Gevel en ramen':path('M5 28V4h22v24ZM5 28h22')+path('M10 9h4v5h-4Zm8 0h4v5h-4Zm-8 9h4v5h-4Zm8 0h4v5h-4Z'),
+    'Alleen nieuw glas':windowFrame(5,22)+path('m12 20 5-5m0 6 4-4'),
+    'Op meerdere plaatsen':path('M2 16 11 6l9 10M5 14v13h22V16H17v11')+path('M17 13h12v4H17Z')
   };
   icon['Hellend met pannen']=icon.Pannen;
   icon['Hellend met leien']=icon.Leien;
   icon['Op een aanbouw']=icon['Een aanbouw'];
+  icon['Ergens anders']=icon['Iets anders'];
   return button=>{
     const shape=icon[button.textContent.trim().replace(/\s+/g,' ')];
     if(!shape)return;
@@ -170,12 +179,12 @@ const choiceIcon=(()=>{
 })();
 all('.job-choice.kort button',form).forEach(choiceIcon);
 const questions={
-  'Ruwbouw':['Wat zijn uw plannen?',['Een nieuwe woning','Een aanbouw','Een extra verdieping','Een muur of opening'],'Bijvoorbeeld een aanbouw van 30 m² aan de keuken'],
-  'Dakwerken':['Wat is er nodig aan uw dak?',['Een nieuw dak','Een herstelling','Isolatie','Een dakraam of dakkapel'],'Bijvoorbeeld nieuwe pannen op een rijwoning'],
-  'Gevelwerken':['Wat wilt u aan uw gevel laten doen?',['Crepi','Gevelbekleding','Isolatie en een nieuwe afwerking','Ik twijfel nog'],'Bijvoorbeeld witte crepi op de voorgevel'],
-  'Ramen en deuren':['Wat wilt u laten plaatsen?',['Nieuwe ramen','Een voordeur','Een schuifraam','Ramen en deuren'],'Bijvoorbeeld zes ramen en een voordeur'],
-  'Bezettingswerken':['Wat wilt u laten pleisteren?',['Muren','Plafonds','Muren en plafonds','De hele woning'],'Bijvoorbeeld twee slaapkamers en de gang'],
-  'Meerdere werken':['Om welke woning gaat het?',['Ik woon er al','Ik heb ze pas gekocht','Ik wil ze nog kopen','Ik ga nieuw bouwen'],'Bijvoorbeeld nieuwe ramen en crepi']
+  'Ruwbouw':['Wat wilt u laten bouwen?',['Een nieuwe woning','Een aanbouw','Een extra verdieping','Een muur uitbreken','Anders / combinatie'],'Bijvoorbeeld een aanbouw van 30 m² aan de keuken'],
+  'Dakwerken':['Wat is er nodig aan uw dak?',['Een nieuw dak','Een herstelling','Isolatie','Een dakraam of dakkapel','Anders / combinatie'],'Bijvoorbeeld nieuwe pannen op een rijwoning'],
+  'Gevelwerken':['Wat wilt u aan uw gevel laten doen?',['Crepi','Gevelbekleding','Isolatie en een nieuwe afwerking','Een herstelling','Anders / combinatie','Ik twijfel nog'],'Bijvoorbeeld witte crepi op de voorgevel'],
+  'Ramen en deuren':['Wat wilt u laten plaatsen?',['Nieuwe ramen','Een voordeur','Ramen en deuren','Een schuifraam','Alleen nieuw glas','Anders / combinatie'],'Bijvoorbeeld zes ramen en een voordeur'],
+  'Bezettingswerken':['Wat wilt u laten pleisteren?',['Muren','Plafonds','Muren en plafonds','De hele woning','Een herstelling','Anders / combinatie'],'Bijvoorbeeld twee slaapkamers en de gang'],
+  'Anders / combinatie':['Wat hebt u in gedachten?',['De hele woning renoveren','Een nieuwe woning','Dak en gevel','Gevel en ramen','Iets anders'],'Bijvoorbeeld nieuwe ramen en crepi']
 };
 function askDetail(){
   const [title,options]=questions[job];
@@ -210,7 +219,7 @@ function analyse(){
 }
 one('#wijzig').onclick=()=>step(0);
 backTop.onclick=prevStep.onclick=()=>step(Math.max(0,stage-1));
-const jobs={"ruwbouw":"Ruwbouw","dakwerken":"Dakwerken","gevelwerken":"Gevelwerken","ramen-en-deuren":"Ramen en deuren","bezettingswerken":"Bezettingswerken","meerdere":"Meerdere werken"};
+const jobs={"ruwbouw":"Ruwbouw","dakwerken":"Dakwerken","gevelwerken":"Gevelwerken","ramen-en-deuren":"Ramen en deuren","bezettingswerken":"Bezettingswerken","meerdere":"Anders / combinatie"};
 
 const id=new URLSearchParams(location.search).get('dienst');
 const region=location.hash.match(/^#postcode-(\d{4})$/);

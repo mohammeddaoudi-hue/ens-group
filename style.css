@@ -1070,8 +1070,7 @@ article p+p{margin-top:1em}
 @media(min-width:981px){.steps{grid-template-columns:repeat(5,1fr);gap:2.6%}.steps li:not(:last-child):before{right:calc(-13% + 12px)}}
 /* Realisaties: heldere foto's met een kort label */
 .track figure:after{content:none}
-.track figcaption{padding:clamp(12px,1.2vw,18px);align-items:center}
-.track figcaption span{padding:.5rem .95rem;border-radius:6px;background:white;color:var(--ink);font-size:1rem;font-weight:680;letter-spacing:-.007em;line-height:1.25}
+.track figcaption{padding:clamp(12px,1.2vw,18px);justify-content:flex-end}
 .track figcaption .icon{flex:none;width:42px;height:42px;padding:11px;margin:0;border-radius:50%;background:white;color:var(--ink)}
 .shot+.shot{margin-top:clamp(16px,2vw,28px)}
 /* Hero: titel iets groter, dakpagina's met dezelfde hero als de homepage */
@@ -1334,3 +1333,5 @@ html:has(.hero){background:#141719}
   #aanvraag .wizard-head strong{font-size:.94rem}
   #aanvraag .wizard-head:has(.back-top:not([hidden])){column-gap:5px}
 }
+
+#aanvraag .job-choice.kort button:last-child:nth-child(odd){grid-column:1/-1}

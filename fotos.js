@@ -15,7 +15,7 @@ function reveal(n){
  const target=galleryPictures[current],source=one('img',target);
  large.src=source.src;
  large.alt=source.alt;
- label.textContent=(target.dataset.titel?target.dataset.titel+'  ·  ':'')+(current+1)+' van '+galleryPictures.length;
+ label.textContent=(current+1)+' van '+galleryPictures.length;
 }
 galleryPictures.forEach((button,i)=>button.onclick=()=>{reveal(i);box.showModal()});
 one('.close',box).onclick=()=>box.close();

@@ -99,7 +99,7 @@ const track=one('.track');
 projects.forEach(([file,type,title,alt],i)=>{
   const button=document.createElement('button');
   button.setAttribute('aria-label','Vergroot foto van '+title.toLowerCase());
-  button.innerHTML='<figure><img loading="lazy" src="assets/'+file+'.webp" alt="'+alt+'"><figcaption><span>'+title+'</span><svg class="icon"><use href="#expand"/></svg></figcaption></figure>';
+  button.innerHTML='<figure><img loading="lazy" src="assets/'+file+'.webp" alt="'+alt+'"><figcaption><svg class="icon"><use href="#expand"/></svg></figcaption></figure>';
   button.dataset.enlarge='';
   track.append(button);
 });
