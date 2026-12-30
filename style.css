@@ -764,7 +764,6 @@ article p+p{margin-top:1em}
 .questions{margin-bottom:var(--page-gap)}
 .questions section+section{margin-top:4.2rem}
 .questions h2{font-size:clamp(1.8rem,2.6vw,3rem)}
-.page-veelgestelde-vragen .spread h1{font-size:clamp(2.65rem,4.6vw,5rem)}
 .subpage .contact h1,.subpage .quote h1,.subpage .country h1{font-size:clamp(2.65rem,4.2vw,4.7rem)}
 .subpage .quote h1+p{font-size:1.13rem;line-height:1.55;margin:1.6rem 0 1.9rem;max-width:42ch}
 .subpage :is(.country,.contact,.quote).section{padding-block:clamp(60px,6vw,104px)}
@@ -812,7 +811,7 @@ article p+p{margin-top:1em}
  .title-split,.spread,.combination,.explained,.ask .wrap,.questions>section,.story-pair,.essay-layout,.path-layout,.read-layout{grid-template-columns:minmax(0,1fr);gap:var(--spread)}
  .subpage .spread{gap:1rem;margin-bottom:1.85rem}
  .spread p,.title-split>div>p:not(.label),.combination p,.essay-layout>div:first-child>p:not(.label),.story-pair p{font-size:1.06rem}
- .title-split h1,.essay-layout h1,.read-heading h1,.subpage :is(.country,.contact,.quote) h1,.page-veelgestelde-vragen .spread h1{font-size:var(--large)}
+ .title-split h1,.essay-layout h1,.read-heading h1,.subpage :is(.country,.contact,.quote) h1{font-size:var(--large)}
  .title-split.bezettingswerken h1{font-size:min(8.9vw,3.25rem)}
  .subpage :is(.country,.contact,.quote).section{padding-block:3.2rem 3.75rem}
  .title-split .label,.essay-layout .label{margin-bottom:13px;font-size:.73rem}
