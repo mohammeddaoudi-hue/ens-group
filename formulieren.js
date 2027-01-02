@@ -52,6 +52,11 @@ window.addEventListener('pageshow',()=>{
   if(pc)postalStep();
 });
 
+function showForm(el){
+  const {top,bottom}=el.getBoundingClientRect();
+  if(top<80||bottom>innerHeight-12)el.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+}
+
 if(form){
 function step(n,focus=true){
   stage=n;
@@ -76,10 +81,6 @@ function step(n,focus=true){
     one('legend',steps[n]).focus({preventScroll:true});
     showForm(form);
   }
-}
-function showForm(el){
-  const {top,bottom}=el.getBoundingClientRect();
-  if(top<80||bottom>innerHeight-12)el.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
 }
 let busy,detail='',start='',eerste='';
 // Vervolgvragen. De iconen bevatten geen tekst, zo blijft de waarde van de knop gelijk.
@@ -255,19 +256,60 @@ form.onsubmit=e=>{
   });
 };
 }
-// Adres dat de aanvragen ontvangt. Leeg = nog niet gekoppeld: dan werkt de bevestiging alleen op deze computer.
+// Adres dat de aanvragen ontvangt: GoHighLevel, subaccount ENS Group, workflow "Lead Capture and Follow-up".
 const ontvanger='';
+// Belgisch nummer naar +32, zodat het contact herkend wordt en de bel- en statuslinks werken.
+function telefoonE164(t){
+  const c=String(t).replace(/[^\d+]/g,'').replace(/(?!^)\+/g,'');
+  if(c.startsWith('+'))return c.replace(/^\+320/,'+32');
+  if(c.startsWith('00'))return '+'+c.slice(2);
+  if(c.startsWith('32')&&c.length>=10)return '+'+c;
+  if(c.startsWith('0'))return '+32'+c.slice(1);
+  return /^4\d{8}$/.test(c)?'+32'+c:c;
+}
+// De velden die de workflow leest. "Type werk" en "Bron lead" zijn keuzelijsten: alleen deze exacte namen worden bewaard.
+function aanvraag(d){
+  const q=new URLSearchParams(location.search),utm=k=>(q.get(k)||'').slice(0,200),bron=utm('utm_source').toLowerCase();
+  const advertentie=['gclid','gbraid','wbraid','gad_source','gad_campaignid'].some(k=>q.has(k))||bron==='google'&&/^(cpc|ppc|paid)/i.test(utm('utm_medium'));
+  const [voornaam='',...rest]=d.naam.split(/\s+/).filter(Boolean).map((w,i)=>i&&/[A-Z]/.test(d.naam)?w:w[0].toUpperCase()+w.slice(1));
+  const plaats=d.postcode?d.postcode+' '+d.gemeente:'',pad=location.pathname,vraag=d.soort==='Vraag';
+  return {
+    firstName:voornaam,lastName:rest.join(' '),name:d.naam,email:d.email.toLowerCase(),phone:telefoonE164(d.telefoon),
+    postalCode:d.postcode||'',city:d.gemeente||'',country:'BE',adres_project:plaats,
+    type_werk:vraag?'Nog te bepalen':d.werken.startsWith('Anders')?'Combinatie van werken':d.werken,
+    aanvullende_info:[vraag?'Vraag via de website':d.soort==='Plaatsbezoek'?'Wil een gratis bezoek':'Wil een gratis offerte',d.werken&&'Werken: '+d.werken,d.keuze&&'Keuze: '+d.keuze,d.start&&'Start: '+d.start,plaats&&'Plaats: '+plaats,d.bericht&&'Bericht: '+d.bericht,'Pagina: '+pad].filter(Boolean).join('\n'),
+    bron_lead:advertentie?'Google Ads':q.has('fbclid')||/^(facebook|instagram|meta|fb|ig)$/.test(bron)?'Social':'Website',
+    bron_lead_detail:'site:'+(vraag?'vraag':d.soort==='Plaatsbezoek'?'bezoek':'offerte')+':'+pad,
+    soort:d.soort,page_path:pad,source:'contact_form',submitted_at:new Date().toISOString(),
+    utm_source:utm('utm_source'),utm_medium:utm('utm_medium'),utm_campaign:utm('utm_campaign'),utm_term:utm('utm_term'),utm_content:utm('utm_content'),gclid:utm('gclid'),fbclid:utm('fbclid')
+  };
+}
+// Valt de verbinding weg of hapert de ontvanger, dan gaat de aanvraag vanzelf nog twee keer. Na 15 seconden zonder antwoord stopt het wachten.
+async function verstuur(lead,poging=1){
+  const stop=new AbortController(),klok=setTimeout(()=>stop.abort(),15000);
+  let hapert;
+  try{
+    const answer=await fetch(ontvanger,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),keepalive:true,signal:stop.signal});
+    if(answer.ok)return;
+    hapert=answer.status>=500;
+  }catch{hapert=!stop.signal.aborted}
+  finally{clearTimeout(klok)}
+  if(!hapert||poging>2)throw Error('niet verstuurd');
+  await new Promise(r=>setTimeout(r,poging*1500));
+  return verstuur(lead,poging+1);
+}
 async function prepare(formElement,data,done){
   const button=one('[type=submit]',formElement),error=one('.fout',formElement),text=button.textContent;
+  let gelukt=false;
   error.hidden=true;button.disabled=true;button.textContent='Even geduld';
   try{
-    if(ontvanger){
-      const answer=await fetch(ontvanger,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-      if(!answer.ok)throw Error(answer.status);
-    }else if(!['localhost','127.0.0.1'].includes(location.hostname))throw Error('niet gekoppeld');
-    done(one('.bedankt',formElement));
+    // Op de eigen computer gaat er niets naar buiten: daar toont de pagina alleen de bevestiging.
+    if(['localhost','127.0.0.1'].includes(location.hostname))dispatchEvent(new CustomEvent('aanvraag',{detail:aanvraag(data)}));
+    else await verstuur(aanvraag(data));
+    gelukt=true;
   }catch{error.hidden=false}
   button.disabled=false;button.textContent=text;
+  if(gelukt)done(one('.bedankt',formElement));
 }
 const contact=one('#bericht');
 if(contact){const question=contact.elements.bericht;

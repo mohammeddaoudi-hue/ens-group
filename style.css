@@ -1,8 +1,8 @@
-@font-face{font-family:"Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--ink:#141719;--yellow:#ffce00;--stone:#f4f5f4;--muted:#545b60;--line:#dce0e1;--gutter:max(6.6vw,calc((100vw - 1430px) / 2));--gap:clamp(1rem,1.8vw,2rem);--pad:clamp(5rem,8vw,9rem);--corner:10px;--nav:clamp(78px,6.2vw,88px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;color:var(--ink);background:white;font:450 1.075rem/1.6 "Geist",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);background:white;font:450 1.075rem/1.6 "Instrument Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid #1974c0;outline-offset:5px}
 ::selection{background:var(--yellow);color:var(--ink)}
 img{display:block;width:100%;object-fit:cover}
@@ -1079,8 +1079,8 @@ article p+p{margin-top:1em}
 .lp-hero .btn.outline .icon{width:21px;height:21px}
 @media(max-width:980px){.hero .hero-copy h1{font-size:clamp(2.5rem,9.4vw,5.2rem)}.lp-hero .hero-copy h1{font-size:clamp(2.3rem,8.4vw,4.8rem)}}
 @media(max-width:620px){.hero .hero-copy h1{font-size:clamp(35px,11.2vw,62px)}.lp-hero .hero-copy h1{font-size:clamp(31px,9.9vw,54px)}.lp-hero .hero-inside{padding-bottom:42px}.hero.lp-hero .hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}.hero.lp-hero .hero-actions .btn{width:100%;font-size:1rem}.lp-hero .hero-actions .outline .icon{display:block}}
-/* Lettertype: Geist op de hele site */
-h1,h2,h3,.contact-nummer,.contact-snel b{font-family:"Geist",Arial,sans-serif}
+/* Lettertype: Instrument Sans op de hele site */
+h1,h2,h3,.contact-nummer,.contact-snel b{font-family:"Instrument Sans",Arial,sans-serif}
 h1,h2{font-weight:700;letter-spacing:-.026em}
 h3{font-weight:700;letter-spacing:-.014em}
 h2{font-size:clamp(2.15rem,3.5vw,3.9rem)}
@@ -1143,7 +1143,8 @@ nav a,.phone,.btn,.text-link,.tip-read{letter-spacing:-.002em}
 .extras{display:grid;gap:.35rem;justify-items:start}
 .extras .extra{width:100%}
 /* Afwerking: rust, witruimte en duidelijke blokken */
-h1,h2{font-weight:750;letter-spacing:-.036em!important;word-spacing:0;text-wrap:balance}
+h1,h2{font-weight:700;letter-spacing:-.03em!important;word-spacing:.03em;text-wrap:balance}
+body{word-spacing:.035em}
 h3{font-weight:700;letter-spacing:-.018em}
 p{text-wrap:pretty}
 .contact-strip p{max-width:56ch}
@@ -1157,8 +1158,8 @@ p{text-wrap:pretty}
 .vak-prijs dl{margin-top:2rem;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #12191b0a}
 .vak-prijs dl>div{padding:1.35rem 1.7rem}
 .vak-prijs dl>div:last-child{border-bottom:0}
-.vak-prijs dt{font-family:"Geist",Arial,sans-serif;font-size:clamp(1.12rem,1.35vw,1.4rem);font-weight:700}
-.vak-prijs dd strong{font-family:"Geist",Arial,sans-serif}
+.vak-prijs dt{font-family:"Instrument Sans",Arial,sans-serif;font-size:clamp(1.12rem,1.35vw,1.4rem);font-weight:700}
+.vak-prijs dd strong{font-family:"Instrument Sans",Arial,sans-serif}
 @media(min-width:768px){.vak-prijs dl>div{grid-template-columns:27% minmax(0,1fr);gap:4%;align-items:baseline}.vak-prijs dd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:baseline;max-width:none;line-height:1.5}.vak-prijs dd strong{order:1;margin:0;font-size:clamp(1.12rem,1.35vw,1.4rem);white-space:nowrap}}
 .vak-mog.breed{display:block}
 .vak-mog.breed .vak-copy{max-width:40rem}
